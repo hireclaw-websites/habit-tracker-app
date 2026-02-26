@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitTracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 HabitTracker</h1>
+            <p class="subtitle">Build better habits, one day at a time</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-number" id="totalHabits">0</span>
+                <span class="stat-label">Habits</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="weekProgress">0%</span>
+                <span class="stat-label">This Week</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="bestStreak">0</span>
+                <span class="stat-label">Best Streak</span>
+            </div>
+        </div>
+
+        <div class="add-habit-section">
+            <button class="btn-primary" id="addHabitBtn">+ Add New Habit</button>
+        </div>
+
+        <div class="habits-container" id="habitsContainer">
+            <!-- Habits will be rendered here -->
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">📝</div>
+            <p>No habits yet. Add your first habit to get started!</p>
+        </div>
+    </div>
+
+    <!-- Add/Edit Habit Modal -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Habit</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label for="habitName">Habit Name</label>
+                    <input type="text" id="habitName" placeholder="e.g., Drink 8 glasses of water" required>
+                </div>
+                <div class="form-group">
+                    <label for="habitEmoji">Choose an Icon</label>
+                    <div class="emoji-grid" id="emojiGrid">
+                        <span class="emoji-option" data-emoji="💧">💧</span>
+                        <span class="emoji-option" data-emoji="🏃">🏃</span>
+                        <span class="emoji-option" data-emoji="📚">📚</span>
+                        <span class="emoji-option" data-emoji="🧘">🧘</span>
+                        <span class="emoji-option" data-emoji="🥗">🥗</span>
+                        <span class="emoji-option" data-emoji="😴">😴</span>
+                        <span class="emoji-option" data-emoji="💪">💪</span>
+                        <span class="emoji-option" data-emoji="🎨">🎨</span>
+                        <span class="emoji-option" data-emoji="🎵">🎵</span>
+                        <span class="emoji-option" data-emoji="💊">💊</span>
+                        <span class="emoji-option" data-emoji="🧹">🧹</span>
+                        <span class="emoji-option" data-emoji="💰">💰</span>
+                        <span class="emoji-option" data-emoji="🌿">🌿</span>
+                        <span class="emoji-option" data-emoji="📝">📝</span>
+                        <span class="emoji-option" data-emoji="🎯">🎯</span>
+                        <span class="emoji-option" data-emoji="❤️">❤️</span>
+                    </div>
+                    <input type="hidden" id="selectedEmoji" value="💧">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
